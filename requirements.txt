@@ -1,0 +1,58 @@
+# Exchange APIs
+pybit==5.7.0  # Bybit V5 API
+python-binance==1.0.19
+
+# Data processing
+numpy==1.26.4
+pandas==2.2.0
+scipy==1.12.0
+
+# AI/ML Libraries
+torch==2.2.0
+torchvision==0.17.0
+tensorflow==2.15.0
+scikit-learn==1.4.0
+transformers==4.37.2
+
+# RL Libraries
+stable-baselines3==2.2.1
+gymnasium==0.29.1
+tensorboard==2.15.1
+
+# Technical Analysis
+ta-lib==0.4.28
+pandas-ta==0.3.14b
+
+# Data Sources
+tweepy==4.14.0  # Twitter API
+praw==7.7.1  # Reddit API
+beautifulsoup4==4.12.3
+aiohttp==3.9.3
+websockets==12.0
+
+# Database
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+redis==5.0.1
+
+# Visualization
+matplotlib==3.8.2
+plotly==5.18.0
+seaborn==0.13.2
+
+# Utilities
+python-dotenv==1.0.1
+pyyaml==6.0.1
+loguru==0.7.2
+pytest==8.0.0
+python-dateutil==2.8.2
+requests==2.31.0
+ccxt==4.2.25
+
+# GPU utilities
+cupy-cuda12x==13.0.0  # CUDA 12.x for RTX 3090
+numba==0.59.0
+
+# Async
+asyncio==3.4.3
+aiodns==3.1.1

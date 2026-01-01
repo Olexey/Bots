@@ -1,0 +1,220 @@
+# Trading Bot Configuration
+
+# Exchange Settings
+exchange:
+  bybit:
+    # Use demo account (testnet)
+    demo: true
+    demo_api_url: "https://api-testnet.bybit.com"
+    production_api_url: "https://api.bybit.com"
+
+    # API Credentials (use environment variables in production)
+    api_key: "${BYBIT_API_KEY}"
+    api_secret: "${BYBIT_API_SECRET}"
+
+    # WebSocket settings
+    ws_public: "wss://stream-testnet.bybit.com/v5/public/linear"
+    ws_private: "wss://stream-testnet.bybit.com/v5/private"
+
+  binance:
+    enabled: false
+    api_key: "${BINANCE_API_KEY}"
+    api_secret: "${BINANCE_API_SECRET}"
+
+# GPU Settings
+gpu:
+  enabled: true
+  device: "cuda:0"  # RTX 3090
+  mixed_precision: true  # Use mixed precision for faster training
+  batch_size: 256
+
+# Trading Parameters
+trading:
+  # Trading pairs
+  symbols:
+    - "BTCUSDT"
+    - "ETHUSDT"
+    - "SOLUSDT"
+
+  # Timeframes for analysis
+  timeframes:
+    - "1m"   # 1 minute
+    - "5m"   # 5 minutes
+    - "15m"  # 15 minutes
+    - "1h"   # 1 hour
+
+  # Position sizing
+  max_position_size: 0.02  # 2% of portfolio per trade
+  max_total_exposure: 0.10  # 10% total exposure
+  min_position_size: 0.001  # Minimum position size
+
+  # Leverage
+  leverage: 5  # Max leverage
+
+  # Order types
+  default_order_type: "LIMIT"
+  use_post_only: true
+
+# Risk Management
+risk_management:
+  # Stop loss
+  stop_loss:
+    enabled: true
+    default_percentage: 0.02  # 2% stop loss
+    trailing_enabled: true
+    trailing_deviation: 0.005  # 0.5% trailing
+
+  # Take profit
+  take_profit:
+    enabled: true
+    targets:
+      - percentage: 0.015  # 1.5%
+        size: 0.33  # Close 33% of position
+      - percentage: 0.03   # 3%
+        size: 0.33  # Close 33% of position
+      - percentage: 0.05   # 5%
+        size: 0.34  # Close remaining
+
+  # Capital management
+  capital_management:
+    max_daily_loss: 0.05  # 5% max daily loss
+    max_drawdown: 0.15    # 15% max drawdown
+    risk_per_trade: 0.01  # 1% risk per trade
+
+  # Portfolio monitoring
+  monitoring:
+    check_interval: 60  # seconds
+    alert_on_drawdown: 0.10  # Alert at 10% drawdown
+
+# AI Prediction
+ai_prediction:
+  # LSTM/Transformer settings
+  lstm:
+    enabled: true
+    sequence_length: 100
+    hidden_size: 128
+    num_layers: 3
+    dropout: 0.2
+    learning_rate: 0.001
+
+  # CNN Pattern recognition
+  cnn:
+    enabled: true
+    image_size: [224, 224]
+    num_classes: 10  # Number of pattern classes
+    learning_rate: 0.0001
+
+  # Prediction thresholds
+  confidence_threshold: 0.70  # Minimum confidence for trading signal
+  ensemble_weight_lstm: 0.5
+  ensemble_weight_cnn: 0.5
+
+# RL Agents
+rl_agents:
+  # Scalping agent
+  scalping:
+    enabled: true
+    algorithm: "PPO"  # Proximal Policy Optimization
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    gamma: 0.99  # Discount factor
+    update_interval: 300  # seconds
+
+  # Portfolio agent
+  portfolio:
+    enabled: true
+    algorithm: "SAC"  # Soft Actor-Critic
+    learning_rate: 0.0003
+    buffer_size: 100000
+    tau: 0.005  # Soft update coefficient
+    rebalance_interval: 3600  # seconds (1 hour)
+
+  # Training settings
+  training:
+    total_timesteps: 1000000
+    eval_episodes: 10
+    save_interval: 10000
+
+# Data Sources
+data_sources:
+  # Market data
+  market_data:
+    orderbook_depth: 20  # Levels
+    trades_limit: 100
+    candles_limit: 1000
+    update_interval: 1  # seconds
+
+  # News sentiment
+  news_sentiment:
+    enabled: true
+    sources:
+      - twitter
+      - reddit
+    keywords:
+      - "bitcoin"
+      - "ethereum"
+      - "crypto"
+      - "btc"
+      - "eth"
+    update_interval: 300  # 5 minutes
+
+  # Whale alerts
+  whale_alerts:
+    enabled: true
+    min_transaction_usd: 1000000  # $1M minimum
+    update_interval: 60  # seconds
+
+# Backtesting
+backtesting:
+  # Date range
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+
+  # Initial capital
+  initial_capital: 10000  # USDT
+
+  # Fees
+  maker_fee: 0.0002  # 0.02%
+  taker_fee: 0.0006  # 0.06%
+
+  # Slippage
+  slippage: 0.0005  # 0.05%
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  console: true
+  file: true
+  log_dir: "logs"
+
+  # Trade logging
+  log_trades: true
+  log_predictions: true
+  log_risk_metrics: true
+
+# Database
+database:
+  enabled: true
+  type: "postgresql"  # postgresql, sqlite
+  host: "localhost"
+  port: 5432
+  name: "trading_bot"
+  user: "${DB_USER}"
+  password: "${DB_PASSWORD}"
+
+# Notifications
+notifications:
+  enabled: true
+  telegram:
+    enabled: false
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    from_email: "${EMAIL_FROM}"
+    to_email: "${EMAIL_TO}"
+    password: "${EMAIL_PASSWORD}"
